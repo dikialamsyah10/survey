@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Survei Kebersihan Sekolah | SMK Hebat</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* Background sekolah dengan overlay halus */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.12;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: -1;
+    }
+
+    /* Container utama */
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Kartu putih bersih */
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      padding: 1.8rem 2rem 1rem 2rem;
+      border-bottom: 2px solid #eef2f6;
+    }
+
+    .card-header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h1 i {
+      color: #3b82f6;
+      font-size: 1.8rem;
+    }
+
+    .subhead {
+      color: #475569;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      border-left: 3px solid #3b82f6;
+      padding-left: 12px;
+    }
+
+    .card-body {
+      padding: 2rem;
+    }
+
+    /* form grup */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    label i {
+      color: #3b82f6;
+      width: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      transition: all 0.2s;
+      background: #fefefe;
+      font-family: 'Inter', monospace;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    /* Pertanyaan survey */
+    .survey-question {
+      background: #f9fafc;
+      border-radius: 24px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #edf2f7;
+      transition: all 0.2s;
+    }
+
+    .question-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .question-number {
+      background: #3b82f6;
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 8px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 8px 18px;
+      border-radius: 60px;
+      border: 1px solid #e0e7ef;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .radio-option:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #3b82f6;
+      margin: 0;
+    }
+
+    /* tombol */
+    .btn {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #f1f5f9;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 4px 8px rgba(59,130,246,0.2);
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid #cbd5e1;
+      background: white;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #3b82f6;
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Alert / notifikasi */
+    .alert {
+      padding: 14px 18px;
+      border-radius: 24px;
+      margin-bottom: 1.5rem;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 5px solid #ef4444;
+      font-size: 0.9rem;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      color: #166534;
+      border-left-color: #22c55e;
+    }
+
+    /* panel hasil (untuk melihat jawaban) */
+    .result-panel {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .result-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #ecf3fa;
+    }
+
+    .result-question {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .result-answer {
+      color: #2c3e66;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+    }
+
+    .password-section {
+      background: #f8fafc;
+      padding: 1rem 1.5rem;
+      border-radius: 28px;
+      margin-bottom: 1.5rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5b6e8c;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1rem;
+      }
+      .card-body {
+        padding: 1.2rem;
+      }
+      .radio-group {
+        gap: 0.8rem;
+      }
+      .radio-option {
+        padding: 5px 12px;
+        font-size: 0.85rem;
+      }
+      .question-text {
+        font-size: 0.95rem;
+      }
+      .card-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* hide class */
+    .hidden {
+      display: none;
+    }
+
+    .badge-nisn {
+      background: #eef2ff;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Kartu utama survei -->
+  <div class="card">
+    <div class="card-header">
+      <h1>
+        <i class="fas fa-clipboard-list"></i> 
+        Survei Kebersihan Sekolah
+      </h1>
+      <div class="subhead">
+        <i class="fas fa-school"></i> Lingkungan Belajar Nyaman, Prestasi Meningkat
+      </div>
+    </div>
+    <div class="card-body">
+      <!-- Area untuk menampilkan pesan -->
+      <div id="alertMessage"></div>
+
+      <!-- Bagian validasi NISN (wajib sebelum mengisi survei) -->
+      <div id="nisnSection">
+        <div class="form-group">
+          <label><i class="fas fa-id-card"></i> NISN Siswa (Nomor Induk Siswa Nasional)</label>
+          <input type="text" id="nisnInput" placeholder="Masukkan NISN anda, contoh: 1234567890" autocomplete="off">
+          <p style="font-size: 12px; color: #5b6e8c; margin-top: 6px;"><i class="fas fa-info-circle"></i> NISN diperlukan untuk menyimpan jawaban survei</p>
+        </div>
+        <button id="startSurveyBtn" class="btn btn-primary"><i class="fas fa-arrow-right-to-bracket"></i> Mulai Isi Survei</button>
+      </div>
+
+      <!-- Form Survei (awalnya tersembunyi) -->
+      <div id="surveyFormContainer" class="hidden">
+        <div class="badge-nisn" style="margin-bottom: 1rem; display: inline-block;">
+          <i class="fas fa-user-check"></i> Mengisi sebagai NISN: <span id="displayNisn"></span>
+        </div>
+        <form id="surveyForm">
+          <!-- Pertanyaan 1 -->
+          <div class="survey-question">
+            <div class="question-text"><span class="question-number">1</span> Seberapa kotor WC kelas 9?</div>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="q1" value="A. kotor banget"> A. kotor banget</label>
+              <label class="radio-option"><input type="radio" name="q1" value="B. Kotor"> B. Kotor</label>
+              <label class="radio-option"><input type="radio" name="q1" value="C. Bersih"> C. Bersih</label>
+              <label class="radio-option"><input type="radio" name="q1" value="D. Bersih banget"> D. Bersih banget</label>
+            </div>
+          </div>
+          <!-- Pertanyaan 2 -->
+          <div class="survey-question">
+            <div class="question-text"><span class="question-number">2</span> Menurutmu seberapa bersih lingkungan kelas 9?</div>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="q2" value="A. kotor banget"> A. kotor banget</label>
+              <label class="radio-option"><input type="radio" name="q2" value="B. Kotor"> B. Kotor</label>
+              <label class="radio-option"><input type="radio" name="q2" value="C. Bersih"> C. Bersih</label>
+              <label class="radio-option"><input type="radio" name="q2" value="D. Bersih banget"> D. Bersih banget</label>
+            </div>
+          </div>
+          <!-- Pertanyaan 3 -->
+          <div class="survey-question">
+            <div class="question-text"><span class="question-number">3</span> Menurutmu seberapa bersih lingkungan kelas 8?</div>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="q3" value="A. kotor banget"> A. kotor banget</label>
+              <label class="radio-option"><input type="radio" name="q3" value="B. Kotor"> B. Kotor</label>
+              <label class="radio-option"><input type="radio" name="q3" value="C. Bersih"> C. Bersih</label>
+              <label class="radio-option"><input type="radio" name="q3" value="D. Bersih banget"> D. Bersih banget</label>
+            </div>
+          </div>
+          <!-- Pertanyaan 4 -->
+          <div class="survey-question">
+            <div class="question-text"><span class="question-number">4</span> Menurutmu seberapa bersih WC kelas 8?</div>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="q4" value="A. kotor banget"> A. kotor banget</label>
+              <label class="radio-option"><input type="radio" name="q4" value="B. Kotor"> B. Kotor</label>
+              <label class="radio-option"><input type="radio" name="q4" value="C. Bersih"> C. Bersih</label>
+              <label class="radio-option"><input type="radio" name="q4" value="D. Bersih banget"> D. Bersih banget</label>
+            </div>
+          </div>
+          <!-- Pertanyaan 5 -->
+          <div class="survey-question">
+            <div class="question-text"><span class="question-number">5</span> Menurutmu apakah lingkungan sekolah kita banyak sampah atau tidak?</div>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="q5" value="A. Banyak banget"> A. Banyak banget</label>
+              <label class="radio-option"><input type="radio" name="q5" value="B. Banyak"> B. Banyak</label>
+              <label class="radio-option"><input type="radio" name="q5" value="C. Sedikit"> C. Sedikit</label>
+              <label class="radio-option"><input type="radio" name="q5" value="D. Tidak ada"> D. Tidak ada</label>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Kirim Jawaban Survei</button>
+            <button type="button" id="resetSurveyBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset Form</button>
+          </div>
+        </form>
+        <p style="font-size: 12px; margin-top: 8px; color: #4b5563;"><i class="fas fa-lock"></i> Jawaban tersimpan berdasarkan NISN. Gunakan password untuk melihat hasil survei.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bagian Cek Jawaban (dengan password) -->
+  <div class="card">
+    <div class="card-header">
+      <h2 style="font-size: 1.4rem;"><i class="fas fa-chalkboard-user"></i> Cek Jawaban Survei</h2>
+      <div class="subhead">Masukkan password untuk melihat riwayat jawaban siswa (NISN & jawaban)</div>
+    </div>
+    <div class="card-body">
+      <div class="password-section">
+        <label><i class="fas fa-key"></i> Password Admin</label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="password" id="adminPassword" placeholder="Masukkan password" style="flex:1;">
+          <button id="checkResultBtn" class="btn btn-primary"><i class="fas fa-eye"></i> Lihat Jawaban</button>
+        </div>
+        <p style="font-size: 12px; margin-top: 8px;">Gunakan password: <strong>dikimembro20</strong> untuk melihat seluruh data survei.</p>
+      </div>
+      <div id="resultDisplayArea">
+        <!-- hasil jawaban akan ditampilkan disini -->
+        <div class="alert" style="background:#eef2ff; color:#1e3a8a; border-left-color:#3b82f6;">
+          <i class="fas fa-info-circle"></i> Belum ada data atau masukkan password terlebih dahulu.
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <i class="fas fa-school"></i> SMK Negeri Hebat • Survei berbasis lingkungan bersih
+  </footer>
+</div>
+
+<script>
+  // ======================== Data Storage (localStorage) ===================
+  // Key untuk menyimpan semua survei: "schoolSurveyData" -> array of { nisn, answers (object q1..q5), timestamp }
+  let surveyStorageKey = "schoolSurveyData";
+
+  // Fungsi ambil data
+  function getSurveyData() {
+    const raw = localStorage.getItem(surveyStorageKey);
+    if (!raw) return [];
+    try {
+      return JSON.parse(raw);
+    } catch(e) { return []; }
+  }
+
+  // Simpan data survei baru
+  function saveSurveyData(nisn, answers) {
+    let data = getSurveyData();
+    // cek apakah nisn sudah pernah mengisi? Jika pernah, timpa (update)
+    const existingIndex = data.findIndex(item => item.nisn === nisn);
+    const newEntry = {
+      nisn: nisn,
+      answers: answers,
+      timestamp: new Date().toLocaleString('id-ID')
+    };
+    if (existingIndex !== -1) {
+      data[existingIndex] = newEntry;
+    } else {
+      data.push(newEntry);
+    }
+    localStorage.setItem(surveyStorageKey, JSON.stringify(data));
+  }
+
+  // Mendapatkan jawaban berdasarkan NISN
+  function getSurveyByNisn(nisn) {
+    const data = getSurveyData();
+    return data.find(item => item.nisn === nisn);
+  }
+
+  // Untuk menampilkan pesan (alert)
+  function showMessage(message, isError = true, targetId = "alertMessage") {
+    const alertDiv = document.getElementById(targetId);
+    if (!alertDiv) return;
+    alertDiv.innerHTML = `<div class="alert ${isError ? '' : 'alert-success'}"><i class="fas ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${message}</div>`;
+    setTimeout(() => {
+      if (alertDiv) alertDiv.innerHTML = "";
+    }, 4000);
+  }
+
+  // Validasi NISN (sederhana minimal 5 digit)
+  function isValidNisn(nisn) {
+    return nisn && nisn.trim().length >= 5;
+  }
+
+  // DOM elements
+  const nisnSection = document.getElementById('nisnSection');
+  const surveyContainer = document.getElementById('surveyFormContainer');
+  const startBtn = document.getElementById('startSurveyBtn');
+  const surveyForm = document.getElementById('surveyForm');
+  const displayNisnSpan = document.getElementById('displayNisn');
+  const resetBtn = document.getElementById('resetSurveyBtn');
+  const adminPasswordInput = document.getElementById('adminPassword');
+  const checkResultBtn = document.getElementById('checkResultBtn');
+  const resultDisplayArea = document.getElementById('resultDisplayArea');
+
+  let currentNisn = null;
+
+  // Mulai survei -> simpan NISN sementara
+  startBtn.addEventListener('click', () => {
+    const nisnVal = document.getElementById('nisnInput').value.trim();
+    if (!isValidNisn(nisnVal)) {
+      showMessage('❌ NISN tidak valid! Minimal 5 karakter angka/huruf.', true);
+      return;
+    }
+    currentNisn = nisnVal;
+    displayNisnSpan.innerText = currentNisn;
+    nisnSection.classList.add('hidden');
+    surveyContainer.classList.remove('hidden');
+    showMessage('✅ Silakan isi survei kebersihan sekolah dengan jujur.', false);
+    // Load jawaban sebelumnya jika sudah mengisi
+    const existing = getSurveyByNisn(currentNisn);
+    if (existing) {
+      if (confirm(`NISN ${currentNisn} sudah pernah mengisi survei. Apakah Anda ingin memuat jawaban sebelumnya untuk diedit?`)) {
+        // isi form dengan jawaban lama
+        const ans = existing.answers;
+        if (ans.q1) document.querySelector(`input[name="q1"][value="${ans.q1}"]`).checked = true;
+        if (ans.q2) document.querySelector(`input[name="q2"][value="${ans.q2}"]`).checked = true;
+        if (ans.q3) document.querySelector(`input[name="q3"][value="${ans.q3}"]`).checked = true;
+        if (ans.q4) document.querySelector(`input[name="q4"][value="${ans.q4}"]`).checked = true;
+        if (ans.q5) document.querySelector(`input[name="q5"][value="${ans.q5}"]`).checked = true;
+        showMessage(`Memuat jawaban terakhir anda (${existing.timestamp})`, false);
+      } else {
+        // reset form
+        surveyForm.reset();
+      }
+    } else {
+      surveyForm.reset();
+    }
+  });
+
+  // Submit survei
+  surveyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!currentNisn) {
+      showMessage('Sesi habis, silakan mulai ulang dengan memasukkan NISN.', true);
+      nisnSection.classList.remove('hidden');
+      surveyContainer.classList.add('hidden');
+      return;
+    }
+    // ambil semua jawaban
+    const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+    const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+    const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+    const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+    const q5 = document.querySelector('input[name="q5"]:checked')?.value;
+    
+    if (!q1 || !q2 || !q3 || !q4 || !q5) {
+      showMessage('⚠️ Harap lengkapi semua pertanyaan survei!', true);
+      return;
+    }
+    const answers = { q1, q2, q3, q4, q5 };
+    saveSurveyData(currentNisn, answers);
+    showMessage(`✔️ Terima kasih ${currentNisn}, jawaban survei berhasil disimpan!`, false);
+    // reset form tidak perlu, biarkan terisi
+  });
+
+  // Reset form
+  resetBtn.addEventListener('click', () => {
+    if (confirm('Reset semua pilihan pada formulir?')) {
+      surveyForm.reset();
+      showMessage('Formulir telah direset.', false);
+    }
+  });
+
+  // ================= CEK JAWABAN DENGAN PASSWORD ===================
+  function renderAllResults() {
+    const allData = getSurveyData();
+    if (!allData.length) {
+      resultDisplayArea.innerHTML = `<div class="alert" style="background:#f1f5f9;"><i class="fas fa-database"></i> Belum ada data survei yang tersimpan.</div>`;
+      return;
+    }
+    let html = `<div class="result-panel"><h3
